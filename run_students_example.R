@@ -162,6 +162,10 @@ for(it in 2:maxmh){
     
   }  
 }
+
+###############################################################################
+###############################   Summaries     ###############################
+###############################################################################
 draws_combo1 = as.data.frame(out1[out1[,3]>burnin, ])
 colnames(draws_combo1) = c("N", ".chain", ".iteration", ".draw")
 draws_combo1 <- as_draws_df(draws_combo1)
@@ -195,10 +199,14 @@ q2.5_vals = round(c(sum1$q2.5[1], sum2$q2.5[1], sum3$q2.5[1], sum4$q2.5[1]),2)
 q97.5_vals = round(c(sum1$q97.5[1], sum2$q97.5[1], sum3$q97.5[1], sum4$q97.5[1]),2)
 ess_vals = round(ess_vals, 1)
 
-## Figure 1 
+
+###############################################################################
+###############################   Figures     ###############################
+###############################################################################
 ## Sampler 1 and 2 with data model from King and Brooks (2008)
 tthin = 100
 xspace = 20
+plot_inc = 2000
 xthin = seq(burnin+1, maxmh, by = tthin)
 pdf(paste0("Figure1.pdf"), height = 6, width = 12)
 par(mfrow = c(1, 2),
@@ -217,10 +225,10 @@ plot(sub, col = col_pal[1], ylab = "", xlab = "", type ='l', ylim = yaxis1,
      yaxt = "n", xaxt = "n")
 axis(2, at = seq(yaxis1[1], yaxis1[2], by = xspace), 
      labels = seq(yaxis1[1], yaxis1[2], by = xspace), las = 2)
-axis(1, at = seq(0, 10000, by = 2000), labels = FALSE)
-text(x = seq(0, 10000, by = 2000), 
+axis(1, at = seq(0, maxmh/tthin, by = plot_inc), labels = FALSE)
+text(x = seq(0, maxmh/tthin, by = plot_inc), 
      y = par("usr")[3] - 2, 
-     labels = seq(0, 10000, by = 2000), 
+     labels = seq(0, maxmh/tthin, by = plot_inc), 
      srt = 45,                 
      adj = 1,                  
      xpd = TRUE)
@@ -233,10 +241,10 @@ place_label(dataset = out1, column = 1, pos = 1, ess_vals, q2.5_vals, q97.5_vals
 
 sub = out1b[out1b[,2]==1 & out1b[,3]%in%xthin, 1]
 plot(sub, col = col_pal[1], ylab = "", xlab = "", type ='l', ylim = yaxis1, yaxt = "n", xaxt = "n")
-axis(1, at = seq(0, 10000, by = 2000), labels = FALSE)
-text(x = seq(0, 10000, by = 2000), 
+axis(1, at = seq(0, maxmh/tthin, by = plot_inc), labels = FALSE)
+text(x = seq(0, maxmh/tthin, by = plot_inc), 
      y = par("usr")[3] - 2, 
-     labels = seq(0, 10000, by = 2000), 
+     labels = seq(0, maxmh/tthin, by = plot_inc), 
      srt = 45,                 
      adj = 1,                  
      xpd = TRUE) 
@@ -275,10 +283,10 @@ sub = out2[out2[,2]==1 & out2[,3]%in% xthin, 1]
 plot(sub, ylab = "", xlab = "", col = col_pal[1], type = 'l', ylim = yaxis2, yaxt = "n", xaxt = "n")  
 axis(2, at = seq(yaxis2[1], yaxis2[2], by = xspace), 
      labels = seq(yaxis2[1], yaxis2[2], by = xspace), las = 2)
-axis(1, at = seq(0, 10000, by = 2000), labels = FALSE)
-text(x = seq(0, 10000, by = 2000), 
+axis(1, at = seq(0, maxmh/tthin, by = plot_inc), labels = FALSE)
+text(x = seq(0, maxmh/tthin, by = plot_inc), 
      y = par("usr")[3] - 2, 
-     labels = seq(0, 10000, by = 2000), 
+     labels = seq(0, maxmh/tthin, by = plot_inc), 
      srt = 45,                 
      adj = 1,                  
      xpd = TRUE)
@@ -291,10 +299,10 @@ place_label(dataset = out2, column = 1, pos = 2, ess_vals, q2.5_vals, q97.5_vals
 
 sub = out2b[out2b[,2]==1 & out2b[,3]%in% xthin, 1]
 plot(sub, ylab = "", xlab = "", col = col_pal[1], type = 'l', ylim = yaxis2, yaxt = "n", xaxt = "n")  
-axis(1, at = seq(0, 10000, by = 2000), labels = FALSE)
-text(x = seq(0, 10000, by = 2000), 
+axis(1, at = seq(0, maxmh/tthin, by = plot_inc), labels = FALSE)
+text(x = seq(0, maxmh/tthin, by = plot_inc), 
      y = par("usr")[3] - 2, 
-     labels = seq(0, 10000, by = 2000), 
+     labels = seq(0, maxmh/tthin, by = plot_inc), 
      srt = 45,                 
      adj = 1,                  
      xpd = TRUE)
