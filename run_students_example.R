@@ -7,7 +7,7 @@ source("student_example_functions.R")
 col_pal = viridis(3, direction = -1)
 
 ## set seed for reproducibility
-set.seed(12445)
+set.seed( 12442)
 
 ## MCMC simulation parameters 
 maxmh = 1000000
@@ -216,8 +216,8 @@ par(mfrow = c(1, 2),
     tcl = -0.2,
     xpd = NA)
 
-yaxis1 = range(c(out1[out1[, 3] > burnin, 1], 
-                 out1b[out1b[, 3] > burnin, 1])) 
+yaxis1 = range(c(out1[out1[, 3] %in% xthin, 1], 
+                 out1b[out1b[, 3] %in% xthin, 1])) 
 yaxis1 = c(max(0, xspace*(yaxis1[1]%/%xspace)), xspace*ceiling(yaxis1[2] / xspace))
 
 sub = out1[out1[,2]==1 & out1[,3] %in% xthin, 1]
