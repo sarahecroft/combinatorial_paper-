@@ -162,27 +162,27 @@ for(it in 2:maxmh){
     
   }  
 }
-draws_combo1 = as.data.frame(out1)
+draws_combo1 = as.data.frame(out1[out1[,3]>burnin, ])
 colnames(draws_combo1) = c("N", ".chain", ".iteration", ".draw")
 draws_combo1 <- as_draws_df(draws_combo1)
 
-draws_combo2 = as.data.frame(out2)
+draws_combo2 = as.data.frame(out2[out2[,3]>burnin, ])
 colnames(draws_combo2) = c("N", ".chain", ".iteration", ".draw")
 draws_combo2 <- as_draws_df(draws_combo2)
 
-draws_combo1b = as.data.frame(out1b)
+draws_combo1b = as.data.frame(out1b[out1b[,3]>burnin, ])
 colnames(draws_combo1b) = c("N", ".chain", ".iteration", ".draw")
 draws_combo1b <- as_draws_df(draws_combo1b)
 
-draws_combo2b = as.data.frame(out2b)
+draws_combo2b = as.data.frame(out2b[out2b[,3]>burnin, ])
 colnames(draws_combo2b) = c("N", ".chain", ".iteration", ".draw")
 draws_combo2b <- as_draws_df(draws_combo2b)
 
 ess_vals = c()
-ess_vals[1] = ess_bulk(draws_combo1$N)
-ess_vals[2] = ess_bulk(draws_combo2$N)
-ess_vals[3] = ess_bulk(draws_combo1b$N)
-ess_vals[4] = ess_bulk(draws_combo2b$N)
+ess_vals[1] = summarise_draws(draws_combo1, ess_bulk)$ess_bulk
+ess_vals[2] = summarise_draws(draws_combo2, ess_bulk)$ess_bulk
+ess_vals[3] = summarise_draws(draws_combo1b, ess_bulk)$ess_bulk
+ess_vals[4] = summarise_draws(draws_combo2b, ess_bulk)$ess_bulk
 
 sum1 = summarise_draws(draws_combo1, median, ~quantile2(.x, probs = c(0.025, 0.975)))
 sum2 = summarise_draws(draws_combo2, median, ~quantile2(.x, probs = c(0.025, 0.975)))
@@ -210,7 +210,7 @@ par(mfrow = c(1, 2),
 
 yaxis1 = range(c(out1[out1[, 3] > burnin, 1], 
                  out1b[out1b[, 3] > burnin, 1])) 
-yaxis1 = c(max(0, xspace*(yaxis1[1]%/%xspace)), xspace*((yaxis1[2]%%xspace + yaxis1[2])%/%xspace))
+yaxis1 = c(max(0, xspace*(yaxis1[1]%/%xspace)), xspace*ceiling(yaxis1[2] / xspace))
 
 sub = out1[out1[,2]==1 & out1[,3] %in% xthin, 1]
 plot(sub, col = col_pal[1], ylab = "", xlab = "", type ='l', ylim = yaxis1, 
@@ -269,7 +269,7 @@ par(mfrow = c(1, 2),
 
 yaxis2 = range(c(out2[out2[, 3] %in% xthin, 1], 
                  out2b[out2b[, 3] %in% xthin, 1])) 
-yaxis2 = c(max(0, xspace*(yaxis2[1]%/%xspace)), xspace*((yaxis2[2]%%xspace + yaxis2[2])%/%xspace))
+yaxis2 = c(max(0, xspace*(yaxis2[1]%/%xspace)), xspace*ceiling(yaxis2[2] / xspace))
 
 sub = out2[out2[,2]==1 & out2[,3]%in% xthin, 1]
 plot(sub, ylab = "", xlab = "", col = col_pal[1], type = 'l', ylim = yaxis2, yaxt = "n", xaxt = "n")  
