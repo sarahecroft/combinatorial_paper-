@@ -208,7 +208,7 @@ tthin = 100
 xspace = 20
 plot_inc = 2000
 xthin = seq(burnin+1, maxmh, by = tthin)
-pdf(paste0("Figure1.pdf"), height = 6, width = 12)
+pdf(paste0("Example1_combinatorial.pdf"), height = 6, width = 12)
 par(mfrow = c(1, 2),
     oma = c(2.5, 4.0, 0.5, 0.5),
     mar = c(2.5, 0.5, 0.5, 0.5),
@@ -266,7 +266,7 @@ dev.off()
 ## Figure 2 
 ## Sampler 1 and 2 with data model excluding combinatorial term
 
-pdf(paste0("Figure3.pdf"), height = 6, width = 12)
+pdf(paste0("Example1_no_combinatorial.pdf"), height = 6, width = 12)
 par(mfrow = c(1, 2),
     oma = c(2.5, 4.0, 0.5, 0.5),
     mar = c(2.5, 0.5, 0.5, 0.5),
