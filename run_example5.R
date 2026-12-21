@@ -249,7 +249,7 @@ for(uu in 1:3){
   }
   place_label(dataset = out1, column = uu, pos = 1,
               ess_vals, q2.5_vals, q97.5_vals, med_vals,
-              maxmh = maxmh, tail_val = burnin)
+              maxmh = maxmh, tail_val = burnin, label_type = pop_label[uu])
   mtext(pop_label[uu], side = 2, line = 1.6, las = 2)
   
   
@@ -272,7 +272,7 @@ for(uu in 1:3){
   }
   place_label(dataset = out3, column = uu, pos = 2,
               ess_vals, q2.5_vals, q97.5_vals, med_vals,
-              maxmh = maxmh, tail_val = burnin)
+              maxmh = maxmh, tail_val = burnin, label_type = pop_label[uu])
   
   sub = out4[out4[,L+2]==1 & out4[,L+3]%in% xthin, uu]
   plot(sub, col = col_pal[1],
@@ -291,7 +291,7 @@ for(uu in 1:3){
   }
   place_label(dataset = out4, column = uu, pos = 3,
               ess_vals, q2.5_vals, q97.5_vals, med_vals,
-              maxmh = maxmh, tail_val = burnin)
+              maxmh = maxmh, tail_val = burnin, label_type = pop_label[uu])
   
 }
 mtext(paste0("Iteration (thinned every ", tthin, ")"), side = 1,

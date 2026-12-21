@@ -522,7 +522,7 @@ update_missing_label = function(N, n, data, missing_omega_idx, n_omega_mis, n_co
     }
   }
   
-  ## Gibbs update of sex for all unobserved individuals i in {n + 1, ..., N}
+  ## Gibbs update of sex for all unobserved individuals i in (n+1):N
   if(N > n){
     data[(n + 1):N, 1] = sample.int(L, N - n, replace = TRUE, prob = prob_l)
   }

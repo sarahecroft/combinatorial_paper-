@@ -6,12 +6,31 @@ options(scipen = 999)
 ###############################################################################
 
 ## plotting helper for text overlay
-place_label = function(dataset, column, pos, ess_vals, q2.5_vals, q97.5_vals, med_vals, maxmh, tail_val = NULL, it_col = L+3){
+place_label = function(dataset, column, pos, ess_vals, q2.5_vals, q97.5_vals, med_vals, maxmh,
+                       tail_val = NULL, it_col = L + 3, label_type = NULL) {
   
-  if(is.null(tail_val)){
+  if (is.null(tail_val)) {
     tail_set = 1:nrow(dataset)
   } else {
     tail_set = which(dataset[, it_col] > (maxmh - tail_val))
+  }
+  
+  ess_label <- bquote(ESS == .(ess_vals[pos]))
+  
+  if (is.null(label_type)) {
+    med_label <- bquote(.(med_vals[pos]) * " (95% CI: (" * .(q2.5_vals[pos]) * ", " *
+                          .(q97.5_vals[pos]) * "))")
+  } else {
+    lbl <- if (is.expression(label_type)) {
+      if (length(label_type) > 1) label_type[[pos]] else label_type[[1]]
+    } else if (is.character(label_type)) {
+      str2lang(if (length(label_type) > 1) label_type[pos] else label_type)
+    } else {
+      label_type
+    }
+    
+    med_label <- bquote(hat(.(lbl)) == .(med_vals[pos]) * " (95% CI: (" * .(q2.5_vals[pos]) * ", " *
+                          .(q97.5_vals[pos]) * "))")
   }
   
   usr <- par("usr")
@@ -23,37 +42,19 @@ place_label = function(dataset, column, pos, ess_vals, q2.5_vals, q97.5_vals, me
   space_bottom <- ymin_trace - usr[3]
   
   use_top <- space_top > space_bottom
-  if(use_top){
-    x0 <- usr[2] - 0.02 * diff(usr[1:2])
+  x0 <- usr[2] - 0.02 * diff(usr[1:2])
+  dy <- strheight("M") * 1.2
+  
+  if (use_top) {
     y0 <- usr[4] - 0.02 * diff(usr[3:4])
-    
-    dy <- strheight("M") * 1.2
-    
-    text(x0, y0 -2*dy,
-         bquote(ESS == .(ess_vals[pos])),
-         adj = c(1, 1))
-    
-    text(x0, y0,
-         bquote(hat(N) == .(med_vals[pos])* " (" * "95% CI: (" * .(q2.5_vals[pos]) * ", " *
-                  .(q97.5_vals[pos]) * "))"),
-         adj = c(1, 1)) 
+    text(x0, y0 - 2 * dy, ess_label, adj = c(1, 1))
+    text(x0, y0, med_label, adj = c(1, 1))
   } else {
-    x0 <- usr[2] - 0.02 * diff(usr[1:2])
     y0 <- usr[3] + 0.02 * diff(usr[3:4])
-    
-    dy <- strheight("M") * 1.2
-    
-    text(x0, y0 +1.5*dy,
-         bquote(ESS == .(ess_vals[pos])),
-         adj = c(1, 1))
-    
-    text(x0, y0 + 3.5*dy,
-         bquote(hat(N) == .(med_vals[pos])* " (" * "95% CI: (" * .(q2.5_vals[pos]) * ", " *
-                  .(q97.5_vals[pos]) * "))"),
-         adj = c(1, 1)) 
+    text(x0, y0 + 1.5 * dy, ess_label, adj = c(1, 1))
+    text(x0, y0 + 3.5 * dy, med_label, adj = c(1, 1))
   }
 }
-
 
 ## simulate observations from population under the model
 sim_pop_Mh = function(N, alpha, beta, times, L = NULL, prob_l = NULL){
